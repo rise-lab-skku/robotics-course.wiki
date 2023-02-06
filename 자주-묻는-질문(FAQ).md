@@ -1,6 +1,4 @@
-# 자주 묻는 질문(FAQ)
-
-## Module 01. ROS
+# Module 01. ROS
 
 ### X11 문제 (xlaunch, xeyes)
 
@@ -23,6 +21,7 @@ WSL2로 유지하면서 문제를 해결하려면 다음 내용을 `~/.bashrc`�
 export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0
 export LIBGL_ALWAYS_INDIRECT=0
 ```
+
 
 ### setup.bash: No such file or directory
 
@@ -50,7 +49,8 @@ export LIBGL_ALWAYS_INDIRECT=0
 Rosdep 명령이 없는 것은 ROS가 제대로 설치되어 있지 않아 생기는 문제입니다.
 공식 홈페이지(http://wiki.ros.org/melodic/Installation/Ubuntu)에 설치과정이 자세하게 적혀있으니 이를 따라 설치 후에 다시 시도해보시기 바랍니다.
 
-## Module 02. 기구학1
+
+# Module 02. 기구학1
 
 ### QXcbConnection: XCB error: 170 문제
 
