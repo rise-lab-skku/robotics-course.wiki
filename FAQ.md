@@ -1,3 +1,7 @@
+# 자주 묻는 질문(FAQ)
+
+---
+
 # Module 01. ROS
 
 ### X11 문제 (xlaunch, xeyes)
