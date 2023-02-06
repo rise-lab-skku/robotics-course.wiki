@@ -73,7 +73,11 @@ Segmentation fault (core dumped)
 
 **답변**
 
-터미널에서
+**첫번째 방안**. VcXsrv를 실행할 때 Native opengl 설정이 비활성화 되어 있는지 확인해주세요.
+다만 이 방법으로 문제가 해결되지 않을 가능성이 높습니다. 첫번째 방안으로 해결되지 않는다면 두번째 방안을 확인해주세요.
+![opengl](https://github.com/rise-lab-skku/installation-guide/raw/master/img/VcXsrv/VcXsrv7.PNG)
+
+**두번째 방안**. 터미널에서
 ```sh
 echo $LIBGL_ALWAYS_INDIRECT 
 ```
