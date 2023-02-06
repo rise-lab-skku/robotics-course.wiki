@@ -14,13 +14,21 @@ Error: Can't open display: localhost:0.0
 
 **답변**
 
-우선, 본 강의자료는 WSL1으로 제작되었으므로, 만약 WSL2를 쓰고 계신다면 문제가 발생할 수 있습니다.  WSL1으로 변경하신 후 다시 시도바랍니다. Linux 배포판이 WSL 1 또는 WSL 2로 설정되어 있는지 확인하려면 `wsl -l -v` 명령을 사용합니다. 최근 설치되는 WSL은 기본 버전이 2로 잡혀있을 것이지만, WSL1에서만 가능한 기능들이 있습니다. 다음 명령은 WSL2를 1으로 바꿔줍니다.
-`wsl --set-version Ubuntu-18.04 1`
+x11-app이 윈도우와 연결에 실패한 메시지입니다. 문제의 원인으로 다음 세 가지의 가능성이 있습니다.
 
-그리고, 컴퓨터마다 작동하는 xlaunch 버전이 다를 수 있어서 일관된 답변이 어렵습니다. 강의자료 내용대로 안 된다면 우선 [rise-lab-skku/installation-guide/VcXsrv.md](https://github.com/rise-lab-skku/installation-guide/blob/master/docs/VcXsrv.md)
-에 적힌 내용을 따라 해보시되, xlaunch 버전도 기존 설치된 것을 지우고 위 링크에 첨부된 버전으로 재설치하시길 바랍니다.
+1. x11-app의 포트 설정 문제일 경우, `export DISPLAY=:0`로 설정되어 있는지 확인하세요.
+2. WSL 버전이 문제인 경우, WSL은 버전에 따라 네트워크 포트 구성이 다릅니다. WSL 버전이 WSL1인지 WSL2인지 확인해보십시오. 본 강의자료는 WSL1으로 제작되었으므로, 만약 WSL2를 쓰고 계신다면 문제가 발생할 수 있습니다.  WSL1으로 변경하신 후 다시 시도바랍니다. Linux 배포판이 WSL 1 또는 WSL 2로 설정되어 있는지 확인하려면 `wsl -l -v` 명령을 사용합니다. 최근 설치되는 WSL은 기본 버전이 2로 잡혀있을 것이지만, WSL1에서만 가능한 기능들이 있습니다. 다음 명령은 WSL2를 1으로 바꿔줍니다.
+
+   ```
+   wsl --set-version Ubuntu-18.04 1
+   ```
+
+3. VcXsrv의 포트 설정 문제일 경우, Display number가 -1인지 확인해보십시오. 혹은 VcXsrv 프로그램의 버전이 호환되지 않는 버전이여서 생기는 문제일 수 있습니다. 사용하시는 VcXsrv에 동일한 설정이 없거나 문제가 해결되지 않는다면, [설치 가이드](https://github.com/rise-lab-skku/installation-guide/blob/master/docs/VcXsrv.md)를 따라 VcXsrv(xlaunch)의 재설치를 권장드립니다.
+
+   ![VcXsrv display number](https://github.com/rise-lab-skku/installation-guide/raw/master/img/VcXsrv/VcXsrv5.PNG)
 
 WSL2로 유지하면서 문제를 해결하려면 다음 내용을 `~/.bashrc`에 추가하면 될 것으로 기대됩니다만 테스트되지 않았습니다.[(출처)](https://community.mrtrix.org/t/wsl-mrview-could-not-connect-to-any-x-display/4775/2)
+
 ```sh
 export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0
 export LIBGL_ALWAYS_INDIRECT=0
